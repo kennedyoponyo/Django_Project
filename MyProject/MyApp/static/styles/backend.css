@@ -1,0 +1,26 @@
+div{
+            display: flex;
+            color: aliceblue;
+            background-color: rgb(15, 136, 216);
+            text-decoration: none;
+           float: left;
+           width: 100%;
+        }
+        
+        
+        ul li {
+            float: left;
+            color: aliceblue;
+            text-decoration: none;
+            list-style: none;
+            display: flex;
+            padding: 20px; 
+            text-align: center;
+        }
+        nav{
+            float: left;
+
+        }
+        body{
+            background-color: rgb(243, 196, 255);
+        }

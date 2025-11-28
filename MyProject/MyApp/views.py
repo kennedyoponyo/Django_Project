@@ -6,10 +6,12 @@ from django.contrib.auth import authenticate,login,logout
 from . models import *
 from . forms import *
 from .models import Person
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
 def Home(request):
     return render(request,'MyApp/index.html')
+@login_required
 def stdForm(request):
     if request.method=='POST':
         form=StudentForm(request.POST)
@@ -21,7 +23,9 @@ def stdForm(request):
         context={'form':form}
     return render(request,'MyApp/stdForm.html',context)
 
+
 #saving data from user customised HTML forms
+@login_required
 def registstd(request):
     if request.method=='POST':
        firstName=request.POST['fname']
@@ -34,10 +38,12 @@ def registstd(request):
        return HttpResponse('sucess')
     else:
         return render(request,'MyApp/student.html') 
+@login_required
 def retrievestd(request):
     std_data=student.objects.all()
     context={'std_data':std_data}
     return render(request,'MyApp/std_details.html',context)
+@login_required
 def updatestd(request,pk):
     Student=get_object_or_404(student,pk=pk)
     if request.method=='POST':
@@ -57,6 +63,7 @@ def updatestd(request,pk):
         context={'student':student}
         return render(request,'MyApp/updatesstd.html context')
 #deleting
+@login_required
 def deletestd(request,pk):
     del_std=get_object_or_404(student,pk=pk)
     if request.method=='POST':
@@ -64,7 +71,7 @@ def deletestd(request,pk):
         return redirect('fetch_std')
     
     return render(request,'MyApp/deletestd.html')
-#user authentication  
+#user authentication 
 def userRegistration(request):
     if request.method=='POST':
         form=customUser(request.POST)
@@ -86,10 +93,11 @@ def login_view(request):
             return redirect('fetch_std')
     else:
         return render(request,'MyApp/login.html')
+@login_required
 def logout_view(request):
     logout(request)
     return redirect('signin')
-
+@login_required
 def CreatePerson(request):
     if request.method=='POST':
         name=request.POST.get('name')

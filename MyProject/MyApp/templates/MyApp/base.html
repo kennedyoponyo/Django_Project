@@ -1,33 +1,13 @@
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'styles/backend.css' %}">
     <title>Document</title>
-    <style>
-        div{
-            display: flex;
-            color: aliceblue;
-            background-color: rgb(15, 136, 216);
-            text-decoration: none;
-           float: left;
-           width: 100%;
-        }
-        
-        
-        ul li {
-            float: left;
-            color: aliceblue;
-            text-decoration: none;
-            list-style: none;
-            display: flex;
-            padding: 20px; 
-            text-align: center;
-        }
-        nav{
-            float: left;
-        }
-    </style>
+    
 </head>
 <body>
     <header>
@@ -35,12 +15,16 @@
          <!--navigation-->
             <nav>
                 <ul class="nav-links">
+                    {% if user.is_authenticated %}
                     <li><a href="{% url 'home' %}">Home</a></li>
                     <li><a href="{% url 'registstd' %}">Register Student</a></li>
                     <li><a href="{% url 'fetch_std' %}">Student Data</a></li>
+                    <li><a href="{% url 'signout' %}">Log Out</a></li>
+                    {% else %}
+                    <li><a href="{% url 'home' %}">Home</a></li>
                     <li><a href="{% url 'signup' %}">Sign Up</a></li>
                     <li><a href="{% url 'signin' %}">Sign In</a></li>
-                    <li><a href="{% url 'signout' %}">Log Out</a></li>
+                    {%endif%}
                 </ul>
 
             </nav>
